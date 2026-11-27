@@ -720,7 +720,7 @@ export function TaxonomyClient({
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span dir="auto" className="text-sm font-semibold">
-                      <bdi>#{tg.name}</bdi>
+                      <bdi>{tg.name}</bdi>
                     </span>
                     <span
                       dir="ltr"
@@ -728,7 +728,7 @@ export function TaxonomyClient({
                     >
                       /{tg.slug}
                     </span>
-                    <span className="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--surface)]">
+                    <span className="px-2.5 py-0.5 rounded-[6px] bg-[var(--surface)]/80 text-[var(--text-muted)]">
                       {formatArticlesCountLabel(tg.article_count, locale)}
                     </span>
                   </div>
@@ -825,7 +825,7 @@ export function TaxonomyClient({
                         .filter((o) => o.id !== tg.id)
                         .map((o) => (
                           <option key={o.id} value={o.id}>
-                            #{o.name} ({formatAppNumber(o.article_count, locale)})
+                            {o.name} ({formatAppNumber(o.article_count, locale)})
                           </option>
                         ))}
                     </select>

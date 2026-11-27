@@ -300,7 +300,7 @@ export default async function ArticleReaderPage({
 
           {/* Tags Row */}
           {article.tags.length > 0 && (
-            <footer className="pt-6 border-t border-[var(--border)] flex flex-wrap items-center gap-2 text-xs">
+            <footer className="pt-6 border-t border-[var(--border)] flex flex-wrap items-center gap-2 text-[13px]">
               <span className="text-[var(--text-muted)] font-medium me-1">
                 {t('tagsTitle')}:
               </span>
@@ -308,9 +308,9 @@ export default async function ArticleReaderPage({
                 <Link
                   key={tg.id}
                   href={`/tags/${tg.slug}`}
-                  className="px-2.5 py-1 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] transition-colors"
+                  className="min-h-[34px] max-w-full px-3 py-1.5 text-[13px] rounded-[6px] border border-transparent bg-[var(--surface)]/75 text-[var(--text)] hover:bg-[var(--surface-hover)] hover:text-[var(--accent)] transition-[background-color,border-color,color] duration-150 inline-flex items-center font-medium"
                 >
-                  <bdi>#{tg.name}</bdi>
+                  <bdi>{tg.name}</bdi>
                 </Link>
               ))}
             </footer>
@@ -320,21 +320,19 @@ export default async function ArticleReaderPage({
           {(prev || next) && (
             <nav
               aria-label="Adjacent articles"
-              className="no-print pt-6 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-2 gap-4"
+              className="no-print pt-6 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-2 gap-3"
             >
               {prev ? (
                 <Link
                   href={`/articles/${prev.slug}`}
-                  className="p-4 border border-[var(--border)] rounded-[4px] bg-[var(--surface)] hover:border-[var(--accent)] transition-colors space-y-1"
+                  className="group flex flex-col justify-between gap-1.5 p-4 rounded-[6px] border border-transparent bg-[var(--surface)]/75 hover:bg-[var(--surface-hover)] transition-[background-color,border-color,color] duration-150 text-start"
                 >
-                  <span className="text-xs text-[var(--text-muted)] block">
-                    {locale === 'ar' ? '→' : '←'} {t('prevArticle')}
+                  <span className="text-xs font-medium text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors duration-150 inline-flex items-center gap-1.5">
+                    <span aria-hidden="true">{locale === 'ar' ? '→' : '←'}</span>
+                    <span>{t('prevArticle')}</span>
                   </span>
-                  <span
-                    dir="auto"
-                    className="text-sm font-semibold block truncate"
-                  >
-                    {prev.title}
+                  <span className="text-sm font-semibold leading-snug text-[var(--text)] group-hover:text-[var(--accent)] transition-colors duration-150 line-clamp-2 text-start">
+                    <bdi>{prev.title}</bdi>
                   </span>
                 </Link>
               ) : (
@@ -344,16 +342,14 @@ export default async function ArticleReaderPage({
               {next ? (
                 <Link
                   href={`/articles/${next.slug}`}
-                  className="p-4 border border-[var(--border)] rounded-[4px] bg-[var(--surface)] hover:border-[var(--accent)] transition-colors space-y-1 text-end"
+                  className="group flex flex-col justify-between items-end gap-1.5 p-4 rounded-[6px] border border-transparent bg-[var(--surface)]/75 hover:bg-[var(--surface-hover)] transition-[background-color,border-color,color] duration-150 text-end"
                 >
-                  <span className="text-xs text-[var(--text-muted)] block">
-                    {t('nextArticle')} {locale === 'ar' ? '←' : '→'}
+                  <span className="text-xs font-medium text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors duration-150 inline-flex items-center gap-1.5">
+                    <span>{t('nextArticle')}</span>
+                    <span aria-hidden="true">{locale === 'ar' ? '←' : '→'}</span>
                   </span>
-                  <span
-                    dir="auto"
-                    className="text-sm font-semibold block truncate"
-                  >
-                    {next.title}
+                  <span className="text-sm font-semibold leading-snug text-[var(--text)] group-hover:text-[var(--accent)] transition-colors duration-150 line-clamp-2 text-end">
+                    <bdi>{next.title}</bdi>
                   </span>
                 </Link>
               ) : (
@@ -375,20 +371,17 @@ export default async function ArticleReaderPage({
                 {t('relatedArticlesTitle')}
               </h2>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {related.map((rel) => (
                   <Link
                     key={rel.id}
                     href={`/articles/${rel.slug}`}
-                    className="p-4 border border-[var(--border)] rounded-[4px] bg-[var(--surface)] hover:border-[var(--accent)] transition-colors space-y-1.5"
+                    className="group flex flex-col justify-between gap-2.5 p-4 rounded-[6px] border border-transparent bg-[var(--surface)]/75 hover:bg-[var(--surface-hover)] transition-[background-color,border-color,color] duration-150 text-start"
                   >
-                    <h3
-                      dir="auto"
-                      className="text-sm font-semibold leading-snug line-clamp-2"
-                    >
-                      {rel.title}
+                    <h3 className="text-sm font-semibold leading-snug text-[var(--text)] group-hover:text-[var(--accent)] transition-colors duration-150 line-clamp-2 text-start">
+                      <bdi>{rel.title}</bdi>
                     </h3>
-                    <p className="text-xs font-mono text-[var(--text-muted)]">
+                    <p className="text-xs text-[var(--text-muted)] tabular-nums">
                       {formatAppDate(rel.published_at, locale)}
                     </p>
                   </Link>

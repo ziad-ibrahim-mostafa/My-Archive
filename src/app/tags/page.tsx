@@ -51,17 +51,17 @@ export default async function TagsIndexPage() {
           {t('emptyTags')}
         </div>
       ) : (
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2">
           {tags.map((tg) => (
             <Link
               key={tg.id}
               href={`/tags/${tg.slug}`}
-              className="group px-3.5 py-2 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] hover:border-[var(--accent)] transition-colors flex items-center gap-2 text-sm"
+              className="group min-h-[34px] max-w-full px-3 py-1.5 text-[13px] rounded-[6px] border border-transparent bg-[var(--surface)]/75 text-[var(--text)] hover:bg-[var(--surface-hover)] hover:text-[var(--accent)] transition-[background-color,border-color,color] duration-150 inline-flex items-center gap-2"
             >
-              <span className="font-medium group-hover:text-[var(--accent)] transition-colors">
-                <bdi>#{tg.name}</bdi>
+              <span className="font-medium truncate">
+                <bdi>{tg.name}</bdi>
               </span>
-              <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text-muted)] group-hover:border-[var(--accent)]/40 group-hover:text-[var(--accent)] transition-colors">
+              <span className="text-[11px] tabular-nums leading-none shrink-0 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors duration-150">
                 {formatAppNumber(tg.article_count, locale)}
               </span>
             </Link>

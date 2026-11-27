@@ -185,13 +185,13 @@ export default async function AdminArticlePreviewPage({
           />
 
           {article.tags.length > 0 && (
-            <footer className="pt-6 border-t border-[var(--border)] flex flex-wrap gap-2 text-xs text-[var(--text-muted)]">
+            <footer className="pt-6 border-t border-[var(--border)] flex flex-wrap items-center gap-2 text-[13px] text-[var(--text)]">
               {article.tags.map((tg) => (
                 <span
                   key={tg.id}
-                  className="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--surface)]"
+                  className="min-h-[34px] max-w-full px-3 py-1.5 text-[13px] rounded-[6px] border border-transparent bg-[var(--surface)]/75 text-[var(--text)] inline-flex items-center font-medium"
                 >
-                  <bdi>#{tg.name}</bdi>
+                  <bdi>{tg.name}</bdi>
                 </span>
               ))}
             </footer>

@@ -222,9 +222,9 @@ export default async function CategoryDetailPage({
                   <Link
                     key={tg.id}
                     href={`/tags/${tg.slug}`}
-                    className="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)]"
+                    className="px-2.5 py-0.5 rounded-[6px] bg-[var(--surface)]/80 hover:bg-[var(--surface-hover)] hover:text-[var(--accent)] transition-colors duration-150"
                   >
-                    <bdi>#{tg.name}</bdi>
+                    <bdi>{tg.name}</bdi>
                   </Link>
                 ))}
               </div>

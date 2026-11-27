@@ -124,7 +124,7 @@ export default async function TagDetailPage({
         </div>
 
         <h1 dir="auto" className="text-2xl sm:text-3xl font-semibold tracking-tight">
-          <bdi>#{tag.name}</bdi>
+          <bdi>{tag.name}</bdi>
         </h1>
 
         <div className="flex flex-wrap items-center justify-between gap-4 pt-2 text-xs">
