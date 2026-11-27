@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Next.js build
+.next/
+out/
+next-env.d.ts
+
+# Local data & SQLite
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Environment
+.env
+.env.local
+.env.production.local
+
+# Logs, TypeScript build cache & OS
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+
+# Local audit & browser verification artifacts
+ui_ux_audit_report.md
+ui_ux_audit_evidence/

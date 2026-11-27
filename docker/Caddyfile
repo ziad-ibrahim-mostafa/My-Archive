@@ -1,0 +1,58 @@
+# ============================================================================
+# Caddy 2 Reverse Proxy Configuration
+# - Local verification default listens on :80 (mapped to localhost:8080)
+# - On production VPS, replace ":80" with your domain (e.g. archive.example.com)
+#   for automatic Let's Encrypt HTTPS.
+# ============================================================================
+
+:80 {
+	encode zstd gzip
+
+	# Strip Next.js internal middleware header from external clients (CVE-2025-29927 defense)
+	request_header -x-middleware-subrequest
+
+	# Baseline security headers
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# Unlisted article routes: never leak referrer or allow indexing
+	@unlisted path /u/*
+	header @unlisted {
+		X-Robots-Tag "noindex, nofollow"
+		Referrer-Policy "no-referrer"
+		Cache-Control "private, no-store"
+	}
+
+	# Body size limits (25 MB for media upload, 2 MB default)
+	@media_upload path /api/admin/media*
+	request_body @media_upload {
+		max_size 25MB
+	}
+	request_body {
+		max_size 2MB
+	}
+
+	reverse_proxy web:3000 {
+		header_up -x-middleware-subrequest
+	}
+}
+
+# ============================================================================
+# Optional mTLS Admin Subdomain Architecture (Phase 2 v2 §3.8)
+# Enable only after final domain purchase if you want TLS-level client cert gating:
+#
+# admin.example.com {
+#   tls {
+#     client_auth {
+#       mode require_and_verify
+#       trusted_ca_cert_file /etc/caddy/admin-ca.crt
+#     }
+#   }
+#   request_header -x-middleware-subrequest
+#   reverse_proxy web:3000
+# }
+# ============================================================================

@@ -1,0 +1,110 @@
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 18mm;
+  }
+
+  :root,
+  html,
+  body,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    --bg: #FFFFFF !important;
+    --surface: #F7F6F2 !important;
+    --border: #D0CEC7 !important;
+    --text: #111111 !important;
+    --text-muted: #4A4843 !important;
+    --accent: #111111 !important;
+    background-color: #FFFFFF !important;
+    color: #111111 !important;
+    color-scheme: light !important;
+  }
+
+  /* Force light Shiki syntax theme when printing even if dark mode was active on screen */
+  .shiki,
+  .shiki span,
+  [data-theme="dark"] .shiki,
+  [data-theme="dark"] .shiki span {
+    color: var(--shiki-light) !important;
+    background-color: transparent !important;
+  }
+
+  /* Hide navigation, controls, TOC, related articles, prev/next, and copy buttons */
+  header.site-header,
+  footer.site-footer,
+  .no-print,
+  .code-copy-btn,
+  .heading-anchor {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .prose-editorial {
+    max-width: 100% !important;
+  }
+
+  .prose-editorial[lang="ar"] {
+    font-family: var(--font-plex-sans), var(--font-naskh-arabic), serif !important;
+    font-size: 11.5pt !important;
+    line-height: 1.8 !important;
+    letter-spacing: 0 !important;
+  }
+
+  .prose-editorial[lang="en"] {
+    font-family: var(--font-plex-sans), sans-serif !important;
+    font-size: 11pt !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Wrap long code lines in PDF output so nothing is clipped */
+  .code-block-wrapper pre,
+  .code-block-wrapper code,
+  pre,
+  pre code {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    overflow-x: visible !important;
+    font-size: 9.5pt !important;
+  }
+
+  /* Page break hygiene */
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  pre,
+  .code-block-wrapper,
+  blockquote,
+  figure,
+  table,
+  .table-scroll-wrapper,
+  img {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .prose-editorial a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8.5pt;
+    color: #4A4843;
+    unicode-bidi: isolate;
+    direction: ltr;
+    display: inline-block;
+  }
+}
